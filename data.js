@@ -1,5 +1,5 @@
 /* Site settings: name, WhatsApp number (format 60123456789) and Instagram handle (without @) */
-window.SITE={name:"Zuanimagery",whatsapp:"601153572510",instagram:""};
+window.SITE={name:"Zuanimagery",whatsapp:"601153572510",instagram:"zuanimagery"};
 
 /* Gallery data. f = file name in img/l and img/t, s = session id, a = caption / alt text */
 window.SESSIONS=[
