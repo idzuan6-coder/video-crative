@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuanimagery</title>
+<meta name="claude:search" content="Portfolio website for a convocation, pre-convo and wedding photographer. Visitors browse a drifting strip of portraits, a filterable gallery with a full-screen viewer, a featured wedding story, recent sessions and an enquiry form that drafts a booking message. Clean editorial look on white or a dark darkroom theme, large serif headings and a wine accent, like a studio photo book or lookbook.">
+<meta name="description" content="Zuanimagery: convocation, pre-convo and wedding photography. 98 selected frames from 10 recent sessions at UiTM, UTM, UM and IIUM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: graduation days and weddings; calm, assured and professional, the photographs lead
+   IDEA a studio photo book: prints laid on white paper (a darkroom at night), each session a chapter
+   PICTURE a full-bleed drifting strip of portrait prints under the title, then the gallery itself
+   COLOUR pure white or darkroom black, near-black ink, one wine accent taken from the UTM robes
+   TYPE Cormorant Garamond display + Manrope text
+   LAYOUT laptop: title across the top, intro and figures in one row, the strip fills the lower half; phone: title, strip, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0d0d);--ink:light-dark(#141313,#f2efec);--mute:light-dark(#5c5855,#a8a29d);--line:light-dark(#e7e3e0,#2a2726);--card:light-dark(#f4f1ef,#1a1817);--acc:light-dark(#8e1a3f,#e88aa6);--on:light-dark(#ffffff,#1a0a10);--gut:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,52px)}
+h3{font-size:25px}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.nav{position:sticky;top:0;z-index:20;padding-block:0;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{font:700 27px/1 "Cormorant Garamond",Georgia,serif;text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;gap:2px;align-items:center}
+.links a{text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.links a.cta{background:var(--ink);color:var(--bg);margin-left:8px}
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero h1{font-size:clamp(42px,5.6vw,76px);max-width:22ch}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-top:28px}
+.lede{font-size:17px;color:var(--mute);max-width:54ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Manrope,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn:hover{opacity:.88}
+.btn:focus-visible,.pill:focus-visible,.links a:focus-visible,.ph:focus-visible,.ses:focus-visible,.lb button:focus-visible,.track button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.figs div{padding:16px 12px 0 0}
+.figs b{display:block;font:600 clamp(36px,3.6vw,50px)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute);line-height:1.4;display:block;margin-top:6px}
+.strip{margin:clamp(32px,4vw,52px) calc(-1*max(var(--gut),env(safe-area-inset-left,0px))) 0;overflow:hidden;height:clamp(320px,50vh,560px)}
+.track{display:flex;gap:8px;padding-right:8px;height:100%;width:max-content;animation:drift 110s linear infinite}
+.strip:hover .track,.strip:focus-within .track{animation-play-state:paused}
+.track button{height:100%;aspect-ratio:2/3;padding:0;border:0;background:var(--card);cursor:zoom-in;flex:none}
+.track img{width:100%;height:100%;object-fit:cover}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.strip{overflow-x:auto;scroll-snap-type:x mandatory}.track button{scroll-snap-align:start}html{scroll-behavior:auto}}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px 32px;flex-wrap:wrap;margin-bottom:32px}
+.head p{color:var(--mute);max-width:52ch;margin-top:12px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:var(--ink)}
+.pill small{color:var(--mute);font-size:13px;margin-left:6px}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pill[aria-pressed=true] small{color:inherit;opacity:.7}
+.pill.chip{border-color:var(--acc);color:var(--acc);background:none}
+.grid{display:flex;gap:12px;align-items:flex-start}
+.col{flex:1;display:flex;flex-direction:column;gap:12px}
+.ph{position:relative;display:block;padding:0;border:0;background:var(--card);cursor:zoom-in;overflow:hidden;width:100%}
+.ph img{width:100%;height:auto;transition:transform .6s ease}
+.ph:hover img{transform:scale(1.025)}
+.ph span{position:absolute;left:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:rgba(10,9,9,.62);color:#fff;font-size:13px;opacity:0;transition:opacity .2s}
+.ph:hover span,.ph:focus-visible span{opacity:1}
+.more{display:flex;justify-content:center;margin-top:36px}
+.wed{background:var(--card)}
+.wed .ph{background:var(--line)}
+.wed-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,250px);gap:12px}
+.wed-grid .ph{height:100%}
+.wed-grid .ph img{height:100%;object-fit:cover}
+.wed-grid .big{grid-column:span 2;grid-row:span 2}
+.wed-grid .tall{grid-row:span 2}
+.chap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.chap h3{margin-bottom:8px}
+.chap p,.style p{color:var(--mute);font-size:15.5px}
+.sess{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 16px}
+.ses{text-align:left;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit}
+.ses img{aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--card);margin-bottom:14px;transition:opacity .2s}
+.ses:hover img{opacity:.88}
+.ses b{display:block;font:600 24px/1.1 "Cormorant Garamond",Georgia,serif}
+.ses span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.ses:hover b{color:var(--acc)}
+.style{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+.style .ph{aspect-ratio:4/5;margin-bottom:16px}
+.style .ph img{height:100%;object-fit:cover}
+.style h3{font-size:24px;margin-bottom:6px}
+.book{color-scheme:dark;background:#141313;color:var(--ink)}
+:root[data-theme=dark] .book{background:#1c1a19}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .book{background:#1c1a19}}
+.book-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:start}
+.book .lede{margin-top:16px}
+.book-ph{margin-top:32px;max-width:440px}
+.book-ph .ph{aspect-ratio:4/5}
+.book-ph .ph img{height:100%;object-fit:cover}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:7px;font-size:14px;font-weight:600}
+.wide{grid-column:1/-1}
+input,select,textarea{font:16px Manrope,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid #46413e;background:var(--card);color:var(--ink);min-height:48px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+option{color:#141313;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.out{white-space:pre-wrap;font-size:14.5px;padding:16px;border-radius:10px;border:1px dashed #46413e;color:var(--mute)}
+.out-h{font-size:14px;font-weight:600;margin-bottom:-8px}
+.note{font-size:14px;color:var(--mute);min-height:1.4em}
+.contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.contact:empty{display:none}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+footer .brand{color:var(--ink);font-size:24px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--ink)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,7,7,.97);color:#f2efec;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 20px;font-size:14px;color:#bdb6b0}
+.lb-stage{position:relative;display:grid;place-items:center;padding:0 72px;min-height:0}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
+.lb button{width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;font:400 26px/1 Manrope,sans-serif;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.2)}
+.lb .prev,.lb .next{position:absolute;top:50%;translate:0 -50%}
+.lb .prev{left:12px}
+.lb .next{right:12px}
+.lb-cap{padding:14px 20px 20px;text-align:center;font-size:15px}
+.lb-cap span{color:#a8a29d}
+@media (max-width:1000px){.sess{grid-template-columns:repeat(2,minmax(0,1fr))}.style{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.hero-row,.book-in{grid-template-columns:minmax(0,1fr)}.chap{grid-template-columns:minmax(0,1fr)}.wed-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,40vw,270px)}.book-ph{display:none}.links a:not(.cta){display:none}}
+@media (max-width:600px){.grid,.col{gap:8px}form{grid-template-columns:minmax(0,1fr)}.lb-stage{padding:0 8px}.lb .prev,.lb .next{top:auto;bottom:-60px;translate:none}.lb .prev{left:calc(50% - 60px)}.lb .next{right:calc(50% - 60px)}.lb-cap{padding-top:70px}.figs span{font-size:13px}.strip{height:min(62vh,480px)}}
+</style>
+</head>
+<body>
+<header class="nav band">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand">Zuanimagery</a>
+    <nav class="links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#wedding">Weddings</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#approach">Approach</a>
+      <a class="cta" href="#enquire">Enquire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <h1>Convocation, pre&#8209;convo and wedding photography</h1>
+    <div class="hero-row">
+      <div>
+        <p class="lede">Honest, candid coverage of the days that matter, with light direction when a portrait calls for it. Below is selected work from recent sessions at UiTM, UTM, UM and IIUM, and a wedding at Villa Huzza.</p>
+        <div class="btns"><a class="btn fill" href="#enquire">Check your date</a><a class="btn" href="#work">View the work</a></div>
+      </div>
+      <div class="figs" aria-label="Portfolio at a glance">
+        <div><b id="f-pick">98</b><span>selected frames</span></div>
+        <div><b id="f-ses">10</b><span>sessions, Oct to Dec 2026</span></div>
+        <div><b>4</b><span>campuses: UiTM, UTM, UM, IIUM</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="strip" aria-label="Featured photographs"><div class="track" id="track"></div></div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Selected work</h2><p id="g-note">Each frame hand-picked from the full client galleries. Select any photograph to view it full screen.</p></div>
+      <div class="pills" id="pills" role="group" aria-label="Filter the gallery"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn" type="button" id="more">Show more</button></div>
+  </div>
+</section>
+
+<section class="band wed" id="wedding">
+  <div class="wrap">
+    <div class="head"><div><h2>Hikmah &amp; Aizat</h2><p>Walimatul urus, 3 October 2026, Villa Huzza. One day covered from the morning preparations to the couple seated on the dais.</p></div><button class="btn" type="button" data-filter="wedding">All wedding photographs</button></div>
+    <div class="wed-grid" id="wed"></div>
+    <div class="chap">
+      <div><h3>Preparation</h3><p>Gift trays, door gifts, the ring box and the dais, photographed up close before the guests arrive.</p></div>
+      <div><h3>Akad nikah</h3><p>Positioned behind the wali and witnesses, so the vows, the handshake and the tears are captured without intruding.</p></div>
+      <div><h3>On the dais</h3><p>Portraits of the couple, greetings with family and group photographs that feel arranged, never stiff.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sessions">
+  <div class="wrap">
+    <div class="head"><div><h2>Recent sessions</h2><p>Every session tells its own story. Choose one to see its photographs in the gallery.</p></div></div>
+    <div class="sess" id="sess"></div>
+  </div>
+</section>
+
+<section class="band" id="approach" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><h2>The approach</h2><p>What you will find across every gallery.</p></div></div>
+    <div class="style" id="style"></div>
+  </div>
+</section>
+
+<section class="band book" id="enquire">
+  <div class="wrap book-in">
+    <div>
+      <h2>Check availability for your date</h2>
+      <p class="lede">Share a few details and a ready-to-send enquiry is drafted for you. Convocation dates fill quickly, so it helps to ask early.</p>
+      <div class="contact" id="contact"></div>
+      <div class="book-ph" id="book-ph"></div>
+    </div>
+    <form id="form" novalidate>
+      <label>Name<input id="i-name" autocomplete="name" placeholder="Your full name"></label>
+      <label>Session type<select id="i-kind"><option>Convocation</option><option>Pre-convo</option><option>Wedding</option><option>Other</option></select></label>
+      <label>Date<input id="i-date" type="date"></label>
+      <label>Location or campus<input id="i-place" placeholder="e.g. UiTM Shah Alam"></label>
+      <label class="wide">Details<textarea id="i-msg" placeholder="Number of people, preferred time, ideas for the shoot"></textarea></label>
+      <p class="out-h wide">Your enquiry</p>
+      <div class="out wide" id="out" aria-live="polite"></div>
+      <div class="btns wide" style="margin-top:0"><a class="btn fill" id="wa" href="#enquire" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" type="button" id="copy">Copy message</button></div>
+      <p class="note wide" id="note"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:32px">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand2">Zuanimagery</a>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#wedding">Weddings</a><a href="#sessions">Sessions</a><a href="#enquire">Enquire</a></nav>
+    <span id="copyr">© 2026 Zuanimagery. All photographs are copyright protected.</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
+  <div class="lb-bar"><span id="lb-n"></span><button type="button" id="lb-x" aria-label="Close">×</button></div>
+  <div class="lb-stage"><img id="lb-img" alt=""><button type="button" class="prev" id="lb-p" aria-label="Previous photograph">‹</button><button type="button" class="next" id="lb-nx" aria-label="Next photograph">›</button></div>
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+const S=window.SITE||{},P=window.PHOTOS||[],SES=window.SESSIONS||[];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND={convo:'Convocation',preconvo:'Pre-convo',wedding:'Wedding'};
+const sesBy=Object.fromEntries(SES.map(s=>[s.id,s]));
+const byF=Object.fromEntries(P.map((p,i)=>[p.f,i]));
+const T=p=>'img/t/'+p.f+'.webp',L=p=>'img/l/'+p.f+'.webp';
+const where=s=>[KIND[s.kind],s.place].filter(Boolean).join(', ');
+const fig=(p,cls='')=>`<button type="button" class="ph ${cls}" data-f="${esc(p.f)}"><img src="${T(p)}" alt="${esc(p.a)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"><span>${esc(sesBy[p.s]?.name||'')}</span></button>`;
+
+if(S.name){for(const id of ['brand','brand2'])$(id).textContent=S.name;$('copyr').textContent='© 2026 '+S.name+'. All photographs are copyright protected.';}
+$('f-pick').textContent=P.length;$('f-ses').textContent=SES.length;
+$('g-note').textContent=`${P.length} frames hand-picked from ${Number(window.FRAMES_TOTAL||0).toLocaleString('en-US')} across ${SES.length} client galleries. Select any photograph to view it full screen.`;
+
+const HERO=['erin-1571','najiha-1813','hikmah-aizat-233','myra-772','izwana-1238','hikmah-aizat-55','haris-1003','qistina-471','fathi-2066','fathi-1898','haikal-1329','najiha-1832'].filter(f=>f in byF);
+const heroHTML=HERO.map(f=>{const p=P[byF[f]];return `<button type="button" data-f="${f}" aria-label="${esc(p.a)}"><img src="${T(p)}" alt="" width="${p.w}" height="${p.h}" decoding="async"></button>`}).join('');
+$('track').innerHTML=heroHTML+heroHTML.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
+
+const WED=[['hikmah-aizat-23','big'],['hikmah-aizat-187','tall'],['hikmah-aizat-221',''],['hikmah-aizat-55',''],['hikmah-aizat-224',''],['hikmah-aizat-233',''],['hikmah-aizat-283',''],['hikmah-aizat-9','']].filter(([f])=>f in byF);
+$('wed').innerHTML=WED.map(([f,c])=>fig(P[byF[f]],c)).join('');
+
+$('sess').innerHTML=SES.map(s=>{const ps=P.filter(x=>x.s===s.id);if(!ps.length)return '';const p=ps[0];return `<button type="button" class="ses" data-ses="${esc(s.id)}"><img src="${T(p)}" alt="${esc(p.a)}" loading="lazy" decoding="async"><b>${esc(s.name)}</b><span>${esc(where(s))}</span><span>${esc(s.date)}, ${ps.length} photographs</span></button>`}).join('');
+
+const STY=[['haris-1003','Real emotion','A hug for Mum, a laugh with friends, a proud father. The best moments are waited for, not staged.'],['fathi-2081','Fisheye group frames','A fisheye lens for group photographs with energy, and a look your friends will not have seen before.'],['erin-1638','The details','Scrolls, robe embroidery, gift trays and flowers, photographed up close as keepsakes.'],['haikal-1329','Black and white edits','Selected frames re-edited in black and white for a timeless finish.']].filter(([f])=>f in byF);
+$('style').innerHTML=STY.map(([f,h,t])=>`<div>${fig(P[byF[f]])}<h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
+if('najiha-1853' in byF)$('book-ph').innerHTML=fig(P[byF['najiha-1853']]);
+
+const STEP=24;let filt='all',ses=null,shown=STEP,list=P.slice();
+const count=k=>k==='all'?P.length:P.filter(p=>sesBy[p.s]?.kind===k).length;
+function pills(){
+  const opts=[['all','All'],['convo','Convocation'],['preconvo','Pre-convo'],['wedding','Wedding']];
+  let h=opts.map(([k,n])=>`<button type="button" class="pill" data-k="${k}" aria-pressed="${!ses&&filt===k}">${n}<small>${count(k)}</small></button>`).join('');
+  if(ses)h+=`<button type="button" class="pill chip" data-clear="1" aria-label="Clear session filter ${esc(sesBy[ses].name)}">${esc(sesBy[ses].name)} ×</button>`;
+  $('pills').innerHTML=h;
+}
+const grid=$('grid');let cols=0;
+function render(force){
+  const w=grid.clientWidth,n=w<560?2:w<1000?3:4;
+  if(n===cols&&!force)return;cols=n;
+  list=P.filter(p=>ses?p.s===ses:filt==='all'||sesBy[p.s]?.kind===filt);
+  const c=Array.from({length:n},()=>({h:0,html:''}));
+  list.slice(0,shown).forEach(p=>{const t=c.reduce((a,b)=>b.h<a.h-0.01?b:a);t.html+=fig(p);t.h+=p.h/p.w});
+  grid.innerHTML=c.map(x=>`<div class="col">${x.html}</div>`).join('');
+  const left=list.length-shown;$('more').hidden=left<=0;$('more').textContent=`Show ${Math.min(STEP,left)} more`;
+}
+const ro=new ResizeObserver(()=>render(false));ro.observe(grid);
+function setFilter(k,s){filt=k;ses=s||null;shown=STEP;pills();render(true);}
+$('more').addEventListener('click',()=>{shown+=STEP;render(true);});
+$('pills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clear)setFilter('all');else setFilter(b.dataset.k);});
+$('sess').addEventListener('click',e=>{const b=e.target.closest('.ses');if(!b)return;setFilter('all',b.dataset.ses);$('work').scrollIntoView();});
+document.querySelector('[data-filter]').addEventListener('click',()=>{setFilter('wedding');$('work').scrollIntoView();});
+pills();render(true);
+
+const lb=$('lb'),img=$('lb-img');let cur=0,seq=P,back=null;
+function show(i){cur=(i+seq.length)%seq.length;const p=seq[cur],s=sesBy[p.s];img.src=L(p);img.alt=p.a;$('lb-n').textContent=(cur+1)+' / '+seq.length;$('lb-cap').innerHTML=esc(p.a)+'<br><span>'+esc([s.name,where(s),s.date].filter(Boolean).join(', '))+'</span>';const nx=seq[(cur+1)%seq.length];if(nx)new Image().src=L(nx);}
+function open(f,fromGrid){seq=fromGrid?list:P;const i=seq.findIndex(p=>p.f===f);if(i<0)return;back=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show(i);$('lb-x').focus();}
+function close(){lb.hidden=true;img.removeAttribute('src');document.body.style.overflow='';back?.focus?.();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b&&!lb.contains(b))open(b.dataset.f,!!b.closest('#grid'));});
+$('lb-x').onclick=close;$('lb-p').onclick=()=>show(cur-1);$('lb-nx').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-stage'))close();});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null;});
+
+const wa=String(S.whatsapp||'').replace(/\D/g,''),ig=String(S.instagram||'').replace(/^@/,'');
+const ct=[];if(wa)ct.push(`<a class="btn" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp +${esc(wa)}</a>`);if(ig)ct.push(`<a class="btn" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener">Instagram @${esc(ig)}</a>`);
+$('contact').innerHTML=ct.join('');
+const v=id=>$(id).value.trim();
+function fmtDate(d){if(!d)return '';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function compose(){
+  const lines=['Hi '+(S.name||'there')+', I would like to check your availability.','Name: '+(v('i-name')||'-'),'Session: '+v('i-kind'),'Date: '+(fmtDate(v('i-date'))||'to be confirmed'),'Location: '+(v('i-place')||'to be confirmed')];
+  if(v('i-msg'))lines.push('','Details: '+v('i-msg'));
+  const t=lines.join('\n');$('out').textContent=t;
+  const a=$('wa');if(wa){a.hidden=false;a.href='https://wa.me/'+wa+'?text='+encodeURIComponent(t);}else a.hidden=true;
+  return t;
+}
+$('form').addEventListener('input',compose);$('form').addEventListener('submit',e=>e.preventDefault());
+$('copy').addEventListener('click',async()=>{const t=compose();try{await navigator.clipboard.writeText(t);$('note').textContent='Message copied. Paste it into WhatsApp or an Instagram DM.';}catch(err){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('note').textContent='Message selected. Press Ctrl+C (or Cmd+C) to copy it.';}});
+compose();
+}
+</script>
+</body>
+</html>
